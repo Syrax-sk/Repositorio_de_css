@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio de CSS Overflow - Limpio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="contenedor-laboratorio">
+    <h1 class="titulo">Laboratorio Visual de CSS: Propiedad `overflow`</h1>
+    <p class="subtitulo">Cada caja tiene un tamaño fijo de 250x200px. La imagen dentro mide 400x300px, forzando el desbordamiento.</p>
+
+    <div class="cuadridad-overflow">
+      
+      <div class="tarjeta">
+        <h2>overflow: visible</h2>
+        <p class="descripcion">Valor por defecto. La imagen se sale de la caja y se dibuja encima de lo que haya abajo.</p>
+        <div class="caja-padre ov-visible">
+          <img src="https://picsum.photos/400/300?random=1" alt="Imagen Grande" class="imagen-grande">
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>overflow: hidden</h2>
+        <p class="descripcion">Corta el exceso. Todo lo que supere los límites de la caja se vuelve completamente invisible.</p>
+        <div class="caja-padre ov-hidden">
+          <img src="https://picsum.photos/400/300?random=2" alt="Imagen Grande" class="imagen-grande">
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>overflow: scroll</h2>
+        <p class="descripcion">Agrega barras de navegación (horizontal y vertical) de forma permanente en la caja.</p>
+        <div class="caja-padre ov-scroll">
+          <img src="https://picsum.photos/400/300?random=3" alt="Imagen Grande" class="imagen-grande">
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>overflow: auto</h2>
+        <p class="descripcion">Inteligente. Solo muestra las barras de scroll si el contenido no cabe dentro de la caja.</p>
+        <div class="caja-padre ov-auto">
+          <img src="https://picsum.photos/400/300?random=4" alt="Imagen Grande" class="imagen-grande">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplos de Margen en CSS</title>
+    <link rel="stylesheet" href="margen.css">
+</head>
+<body>
+
+    <header>
+        <h1>Diferencias de Margen en CSS</h1>
+        <p>Todos las cajas miden 300px de ancho dentro de un contenedor gris.</p>
+    </header>
+
+    <main class="contenedor-padre">
+        
+        <div class="caja caja-auto">
+            <strong>margin: auto;</strong>
+            <p>Reparte el espacio disponible a ambos lados por igual, centrando la caja.</p>
+        </div>
+
+        <div class="caja caja-left-auto">
+            <strong>margin-left: auto;</strong>
+            <p>Toma todo el espacio libre a la izquierda y empuja la caja hacia la derecha.</p>
+        </div> 
+
+        <div class="caja caja-left-fijo">
+            <strong>margin-left: 80px;</strong>
+            <p>Se separa exactamente 80 píxeles del borde izquierdo del contenedor.</p>
+        </div>
+
+
+    </main>
+    <div class="contenedor-centrado">
+        
+        <button class="mi-boton">Haz clic aquí</button>
+
+    </div>
+
+</body>
+</html>

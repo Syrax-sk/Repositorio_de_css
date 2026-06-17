@@ -1,0 +1,110 @@
+/* Configuración básica de la página */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f6fa;
+    padding: 30px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* El contenedor gris que delimita el espacio total */
+.contenedor-padre {
+    background-color: #dcdde1;
+    max-width: 900px;
+    margin: 0 auto; /* Centra el contenedor padre en la pantalla */
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Separa las cajas verticalmente */
+}
+
+/* Estilos comunes para las tres cajas */
+.caja {
+    width: 300px; /* El ancho fijo es INDISPENSABLE para que 'auto' funcione */
+    padding: 20px;
+    color: white;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* =======================================
+   APLICACIÓN DE LOS MÁRGENES
+======================================= */
+
+/* 1. Centrado horizontal automático */
+.caja-auto {
+    background-color: #3498db; /* Azul */
+    margin: auto; 
+}
+
+/* 2. Alineado a la derecha automático */
+.caja-left-auto {
+    background-color: #2ecc71; /* Verde */
+    margin-left: auto; 
+}
+
+/* 3. Desplazamiento fijo */
+.caja-left-fijo {
+    background-color: #e74c3c; /* Rojo */
+    margin-left: 80px; 
+}
+
+/* Reseteo básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* =======================================
+   CONTENEDOR PADRE (El truco del centrado)
+======================================= */
+.contenedor-centrado {
+    display: flex;                  /* Activa el modelo Flexbox */
+    justify-content: center;        /* Centra el botón horizontalmente */
+    align-items: center;            /* Centra el botón verticalmente */
+    
+    width: 100vw;                   /* Ocupa el 100% del ancho de la pantalla */
+    height: 100vh;                  /* Ocupa el 100% de la altura de la pantalla */
+    background-color: #f0f2f5;      /* Color de fondo suave para notar el centrado */
+}
+
+/* =======================================
+   ESTILOS DEL BOTÓN
+======================================= */
+.mi-boton {
+    background-color: #6200ee;      /* Color de fondo morado */
+    color: white;                   /* Color del texto */
+    padding: 15px 30px;             /* Tamaño del botón (arriba/abajo - izquierda/derecha) */
+    font-size: 16px;                /* Tamaño de la letra */
+    font-weight: bold;              /* Texto en negrita */
+    border: none;                   /* Quita el borde por defecto del navegador */
+    border-radius: 8px;             /* Bordes redondeados */
+    cursor: pointer;                /* Cambia el cursor a una mano al pasar por encima */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra sutil para darle profundidad */
+    transition: all 0.2s ease;      /* Transición suave para las animaciones */
+}
+
+/* Efecto visual cuando el usuario pasa el ratón por encima (Hover) */
+.mi-boton:hover {
+    background-color: #3700b3;      /* Oscurece el color de fondo */
+    transform: translateY(-2px);    /* Hace que el botón suba un poco */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Aumenta la sombra */
+}
+
+/* Efecto visual cuando el usuario hace clic (Active) */
+.mi-boton:active {
+    transform: translateY(1px);     /* El botón baja ligeramente simulando una pulsación */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Disminuye la sombra */
+}

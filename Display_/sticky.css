@@ -1,0 +1,86 @@
+/* Reset básico para limpiar márgenes */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Banner superior (antes del menú) */
+.site-header {
+    background-color: #f8f9fa;
+    text-align: center;
+    padding: 40px 20px;    
+    border-bottom: 1px solid #e9ecef;
+}
+
+.site-header .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* =======================================
+   ESTILOS DEL MENÚ NAVBAR STICKY
+======================================= */
+.navbar-sticky {
+    position: -webkit-sticky; /* Soporte para navegadores Safari */
+    position: sticky;
+    top: 0;                   /* Se queda estático al llegar al tope (0px) */
+    background-color: #0056b3;/* Color de fondo del menú */
+    z-index: 1000;            /* Se asegura de flotar sobre el contenido */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor del menú para alinear los elementos */
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+/* Lista de enlaces */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+/* Efecto hover en los enlaces */
+.nav-links a:hover {
+    color: #d1ecf1;
+}
+
+/* Botón de acción en el menú */
+.nav-btn {
+    background-color: #ffc107;
+    border: none;
+    padding: 8px 16px;
+    color: #212529;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Estilos para el contenido de la página */
+.page-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    padding: 120px 0;
+    border-bottom: 1px solid #eee;
+}

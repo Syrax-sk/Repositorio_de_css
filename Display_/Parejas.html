@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Game Extremo: None vs Hidden</title>
+  <link rel="stylesheet" href="Parejas.css">
+</head>
+<body>
+
+  <div class="interfaz-navegador">
+    <h1 class="titulo-principal">Laboratorio de Memoria: 16 Cajas (2 Jugadores)</h1>
+    
+    <div class="cronometro-contenedor">
+      Tiempo: <span id="tiempo">0</span>s
+    </div>
+
+    <div class="marcador-turnos">
+      <div id="puntos-j1" class="jugador-score activo">
+        <h3>Jugador 1</h3>
+        <p>Parejas: <span id="score-j1">0</span></p>
+      </div>
+      <div id="puntos-j2" class="jugador-score">
+        <h3>Jugador 2</h3>
+        <p>Parejas: <span id="score-j2">0</span></p>
+      </div>
+    </div>
+
+    <div class="contenedor-columnas">
+      
+      <div class="columna">
+        <h2>Efecto al ganar: display: none</h2>
+        <div class="tablero" id="tablero-none"></div>
+      </div>
+
+      <div class="columna">
+        <h2>Efecto al ganar: visibility: hidden</h2>
+        <div class="tablero" id="tablero-hidden"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // 8 parejas para completar 16 cajas por tablero
+    const simbolos = ['A', 'A', 'B', 'B', 'C', 'C', 'D', 'D', 'E', 'E', 'F', 'F', 'G', 'G', 'H', 'H'];
+
+    // Variables de estado del juego
+    let tiempoSegundos = 0;
+    let jugadorActual = 1; 
+    let scores = { j1: 0, j2: 0 };
+    
+    // Control individual por tablero
+    let estadosTableros = {
+      "tablero-none": { seleccionadas: [], bloqueado: false, efecto: 'none' },
+      "tablero-hidden": { seleccionadas: [], bloqueado: false, efecto: 'hidden' }
+    };
+
+    // 1. Temporizador Activo
+    setInterval(() => {
+      tiempoSegundos++;
+      document.getElementById('tiempo').textContent = tiempoSegundos;
+    }, 1000);
+
+    // 2. Función para revolver las cartas de forma aleatoria
+    function barajar(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    // 3. Crear los tableros de juego
+    function inicializarTablero(idTablero, modoEfecto) {
+      const contenedor = document.getElementById(idTablero);
+      const cartasBarajadas = barajar([...simbolos]);
+
+      cartasBarajadas.forEach((simbolo) => {
+        const tarjeta = document.createElement('div');
+        tarjeta.classList.add('caja-juego');
+        tarjeta.dataset.valor = simbolo;
+        
+        // Creamos la estructura interna del número oculto
+        tarjeta.innerHTML = `<span class="contenido-oculto">${simbolo}</span>`;
+        
+        // Evento al hacer clic en la caja
+        tarjeta.addEventListener('click', () => alToqueCarta(tarjeta, idTablero));
+        contenedor.appendChild(tarjeta);
+      });
+    }
+
+    // 4. Mecánica al tocar una cajita
+    function alToqueCarta(tarjeta, idTablero) {
+      const info = estadosTableros[idTablero];
+
+      // Ignorar clics si el tablero está congelado o si la carta ya fue revelada/resuelta
+      if (info.bloqueado || tarjeta.classList.contains('volteada') || tarjeta.classList.contains('eliminada')) {
+        return;
+      }
+
+      // Voltear la carta para mostrar la letra
+      tarjeta.classList.add('volteada');
+      info.seleccionadas.push(tarjeta);
+
+      // Si ya se voltearon dos cartas en este tablero, se evalúan
+      if (info.seleccionadas.length === 2) {
+        info.bloqueado = true; // Bloqueo temporal para que no toquen una tercera carta
+        evaluarPareja(idTablero);
+      }
+    }
+
+    // 5. Evaluar si las dos cartas elegidas coinciden
+    function evaluarPareja(idTablero) {
+      const info = estadosTableros[idTablero];
+      const [carta1, carta2] = info.seleccionadas;
+
+      if (carta1.dataset.valor === carta2.dataset.valor) {
+        // ¡Coinciden! Se marcan como resueltas
+        carta1.classList.add('eliminada');
+        carta2.classList.add('eliminada');
+
+        // Sumar puntos al jugador en turno
+        if (jugadorActual === 1) {
+          scores.j1++;
+          document.getElementById('score-j1').textContent = scores.j1;
+        } else {
+          scores.j2++;
+          document.getElementById('score-j2').textContent = scores.j2;
+        }
+
+        // Aplicar el efecto de CSS correspondiente a la foto de tu salón
+        setTimeout(() => {
+          if (info.efecto === 'none') {
+            carta1.style.display = 'none';
+            carta2.style.display = 'none';
+          } else {
+            carta1.style.visibility = 'hidden';
+            carta2.style.visibility = 'hidden';
+          }
+          limpiarTurnoTablero(idTablero);
+        }, 600);
+
+      } else {
+        // No coinciden: se ocultan de nuevo tras 1 segundo y cambia el turno del jugador
+        setTimeout(() => {
+          carta1.classList.remove('volteada');
+          carta2.classList.remove('volteada');
+          cambiarJugador();
+          limpiarTurnoTablero(idTablero);
+        }, 1000);
+      }
+    }
+
+    function limpiarTurnoTablero(idTablero) {
+      estadosTableros[idTablero].seleccionadas = [];
+      estadosTableros[idTablero].bloqueado = false;
+    }
+
+    function cambiarJugador() {
+      jugadorActual = jugadorActual === 1 ? 2 : 1;
+      if (jugadorActual === 1) {
+        document.getElementById('puntos-j1').classList.add('activo');
+        document.getElementById('puntos-j2').classList.remove('activo');
+      } else {
+        document.getElementById('puntos-j2').classList.add('activo');
+        document.getElementById('puntos-j1').classList.remove('activo');
+      }
+    }
+
+    // Arrancar el juego
+    inicializarTablero('tablero-none', 'none');
+    inicializarTablero('tablero-hidden', 'hidden');
+  </script>
+
+</body>
+</html>

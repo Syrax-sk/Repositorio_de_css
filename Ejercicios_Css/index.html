@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eclipse Lunar Total Exacto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="contenedor-principal">
+        <h1 class="titulo-principal">Eclipse lunar total</h1>
+
+        <div class="panel-diagrama">
+            
+            <p class="texto-descripcion">
+                La Luna pasa completamente a través de la umbra
+            </p>
+
+            <svg class="grafico-vectorial" viewBox="0 0 1000 550" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    /* Gradiente sutil para el fondo azul */
+                    <linearGradient id="fondoGradiente" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#0f3044" />
+                        <stop offset="100%" stop-color="#0a1c28" />
+                    </linearGradient>
+                </defs>
+
+                <rect width="1000" height="550" fill="url(#fondoGradiente)" />
+
+                <polygon points="0,110 0,225 640,312 410,240" fill="#807d22" opacity="0.6" />
+                <polygon points="0,325 0,440 410,310 640,238" fill="#807d22" opacity="0.6" />
+                <polygon points="0,225 0,325 410,310 410,240" fill="#585814" opacity="0.7" />
+                <polygon points="0,110 0,225 640,238" fill="#a39b28" opacity="0.3" />
+                <polygon points="0,325 0,440 640,312" fill="#a39b28" opacity="0.3" />
+
+                <path d="M 0,110 A 220,220 0 0,1 0,440 Z" fill="#f6d929" />
+                <text x="35" y="285" fill="#111" font-size="24" font-weight="bold" font-family="sans-serif">Sol</text>
+
+                <polygon points="640,210 1000,100 1000,450 640,340" fill="#040d14" opacity="0.4" />
+                <polygon points="640,238 1000,260 1000,380 640,312" fill="#03080c" opacity="0.85" />
+
+                <g transform="translate(640, 275)">
+                    <circle r="85" fill="#60a5db" />
+                    <path d="M -30,-80 C -10,-80 20,-60 10,-40 C 5,-30 40,-30 50,0 C 55,20 25,20 15,40 C 5,50 -10,80 -20,60 C -25,50 -15,30 -35,10 C -55,-5 -45,-30 -40,-50 Z" fill="#7ba439" />
+                    <path d="M 0,-85 A 85,85 0 0,1 0,85 Z" fill="#07121a" opacity="0.6" />
+                    <line x1="0" y1="-85" x2="0" y2="85" stroke="#000" stroke-width="1" opacity="0.3" />
+                </g>
+
+                <g transform="translate(870, 305)">
+                    <circle r="22" fill="#a63737" />
+                    <path d="M 0,-22 A 22,22 0 0,1 0,22 Z" fill="#4a1414" opacity="0.7" />
+                </g>
+
+                <text x="610" y="155" fill="#fff" font-size="22" font-family="sans-serif">Tierra</text>
+                
+                <text x="835" y="130" fill="#fff" font-size="22" font-family="sans-serif">Luna</text>
+                <line x1="870" y1="145" x2="870" y2="275" stroke="#fff" stroke-width="1.5" opacity="0.7" />
+
+                <line x1="780" y1="390" x2="780" y2="445" stroke="#fff" stroke-width="1.5" opacity="0.7" />
+                <circle cx="780" cy="390" r="4" fill="#fff" />
+                <text x="795" y="452" fill="#fff" font-size="20" font-family="sans-serif">Umbra</text>
+
+                <line x1="840" y1="450" x2="840" y2="505" stroke="#fff" stroke-width="1.5" opacity="0.7" />
+                <circle cx="840" cy="450" r="4" fill="#fff" />
+                <text x="855" y="512" fill="#fff" font-size="20" font-family="sans-serif">Penumbra</text>
+            </svg>
+
+            <p class="texto-escala">
+                Diagrama ilustrativo (no a escala)
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

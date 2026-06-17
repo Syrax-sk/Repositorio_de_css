@@ -1,0 +1,229 @@
+/* ==========================================
+   1. ESTILOS GENERALES DEL ENTORNO
+   ========================================== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f9;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.contenedor-laboratorio {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.titulo {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.subtitulo {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 50px;
+}
+
+.titulo-seccion {
+  text-align: center;
+  margin-top: 80px;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+/* ==========================================
+   2. CONFIGURACIÓN DE POSITION: FIXED
+   ========================================== */
+.menu-fijo {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 130px;
+  background-color: #2c3e50;
+  color: #ffffff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  text-align: center;
+  font-size: 12px;
+  z-index: 1000;
+}
+
+.menu-fijo p {
+  margin: 0 0 5px 0;
+  font-size: 13px;
+}
+
+/* ==========================================
+   3. SECCIÓN: CUADRÍCULA DE OVERFLOW
+   ========================================== */
+.cuadridad-overflow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 50px;
+  margin-bottom: 50px;
+}
+
+.tarjeta {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+  box-sizing: border-box;
+}
+
+.tarjeta h2 {
+  font-size: 18px;
+  color: #2980b9;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.descripcion {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 25px;
+  height: 45px;
+  line-height: 1.4;
+}
+
+.caja-padre {
+  width: 250px;
+  height: 200px;
+  background-color: #f1f5f9;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.imagen-grande {
+  width: 400px;
+  height: 300px;
+  display: block;
+}
+
+.ov-visible { overflow: visible; }
+.ov-hidden  { overflow: hidden; border-radius: 6px; }
+.ov-scroll  { overflow: scroll; }
+.ov-auto    { overflow: auto; }
+
+/* ==========================================
+   4. SECCIÓN: RELATIVE Y ABSOLUTE
+   ========================================== */
+.contenedor-padre {
+  position: relative;
+  width: 600px;
+  height: 350px;
+  background-color: #ffffff;
+  border: 3px dashed #000000;
+  box-sizing: border-box;
+  margin: 0 auto;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.caja-pos {
+  position: absolute;
+  width: 110px;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #000000;
+}
+
+.esquina-roja     { background-color: #f14e32; top: 0; left: 0; }
+.esquina-naranja  { background-color: #e77e23; top: 0; right: 0; }
+.esquina-amarilla { background-color: #eae117; bottom: 0; left: 0; }
+.esquina-verde    { background-color: #2ecc71; bottom: 0; right: 0; }
+
+.centro-azul {
+  background-color: #17b6d4;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); 
+}
+
+/* ==========================================
+   5. SECCIÓN: PROPIEDAD FLOAT Y CLEAR
+   ========================================== */
+.contenedor-float-demo {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  background-color: #fcece2; /* El fondo color carne/salmón de la diapositiva */
+  padding: 30px 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.columna-float {
+  flex: 1;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.columna-float h3 {
+  font-size: 13px;
+  color: #000;
+  margin: 0 0 15px 0;
+  font-weight: bold;
+  height: 35px; /* Alineación del texto del encabezado */
+}
+
+.sub-titulo-float {
+  font-size: 14px;
+  font-weight: bold;
+  color: #1a4f8a; /* Azul de los títulos interiores */
+  margin-bottom: 10px;
+}
+
+/* Lienzo blanco interior donde se renderizan los bloques */
+.bloque-contenedor {
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  min-height: 260px;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+/* --- BLOQUES DE COLOR (Basados en las reglas de tu clase) --- */
+
+/* Cuadro Rojo Normal */
+.bloque-rojo-normal {
+  width: 90px;
+  height: 90px;
+  background-color: #e74c3c;
+  margin-bottom: 15px;
+}
+
+/* Cuadro Rojo Flotante a la derecha */
+.bloque-rojo-float {
+  width: 90px;
+  height: 90px;
+  background-color: #e74c3c;
+  float: right;         /* Se pega a la derecha y permite superposición */
+}
+
+/* Cuadro Azul Normal */
+.bloque-azul-normal {
+  width: 140px;
+  height: 70px;
+  background-color: #3498db;
+}
+
+/* Cuadro Azul con Limpieza de flujo */
+.bloque-azul-clear {
+  width: 140px;
+  height: 70px;
+  background-color: #3498db;
+  clear: left;         /* ¡MAGIA! Rompe la flotación del rojo y se baja a una línea nueva */
+}

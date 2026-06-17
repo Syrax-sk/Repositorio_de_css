@@ -1,0 +1,41 @@
+/* --- BLOCK --- */
+.seccion-bloque {
+  display: block;
+  background-color: #f0f0f0;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+/* --- INLINE --- */
+/* Nota: Los div por defecto son block, al pasarlos a inline pierden 
+   la capacidad de configurarle ancho (width) o alto (height) */
+.item-inline {
+  display: inline;
+  background-color: #ffcc00;
+  padding: 5px 10px;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+/* --- INLINE-BLOCK --- */
+/* Se alinean de lado a lado como inline, pero respetan el ancho y alto como block */
+.tarjeta-inline-block {
+  display: inline-block;
+  width: 150px;
+  height: 100px;
+  background-color: #4caf50;
+  color: white;
+  margin: 10px;
+  padding: 10px;
+  vertical-align: top;
+}
+
+/* --- CONTROL DE VISIBILIDAD --- */
+.elemento-none {
+  display: none; /* Desaparece por completo del mapa */
+}
+
+.elemento-hidden {
+  visibility: hidden; /* Invisible, pero el cuadro invisible sigue ahí */
+  background-color: #e91e63; /* No se verá este color */
+}

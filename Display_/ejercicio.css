@@ -1,0 +1,99 @@
+/* Estilos Base del contenedor */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.interfaz-navegador {
+  width: 100%;
+  max-width: 800px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+  padding: 20px 0;
+}
+
+.contenedor-columnas {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.columna {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Línea divisoria central exacta como en tu salón */
+.columna:first-child {
+  border-right: 1px solid #ccc;
+}
+
+h2 {
+  font-size: 18px;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* --- INTERACTIVIDAD DIRECTA SIN ELEMENTOS EXTRAS --- */
+
+/* Escondemos el sistema del checkbox */
+.toggle-control {
+  display: none;
+}
+
+/* Al tocar cualquier caja de la izquierda, se aplica display: none */
+.col-none .toggle-control:checked + .caja {
+  display: none;
+}
+
+/* Al tocar cualquier caja de la derecha, se aplica visibility: hidden */
+.col-hidden .toggle-control:checked + .caja {
+  visibility: hidden;
+}
+
+
+/* --- DISEÑO DE LAS CAJAS EN CUADRÍCULA --- */
+.cuadrula {
+  max-width: 280px; 
+  margin: 0 auto;
+}
+
+.caja {
+  display: inline-block;
+  width: 70px;
+  height: 70px;
+  line-height: 66px; /* Centra el número en el medio */
+  text-align: center;
+  border: 2px solid #333;
+  margin: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  background-color: #fafafa;
+  border-radius: 4px;
+  vertical-align: top;
+  box-sizing: border-box;
+  user-select: none;
+  cursor: pointer;
+}
+
+.caja:hover {
+  background-color: #ebebeb;
+}
+
+/* El 5 azul característico de tu clase */
+.caja-azul {
+  background-color: #3498db;
+  color: white;
+  border-color: #2980b9;
+}
+.caja-azul:hover {
+  background-color: #2980b9;
+}

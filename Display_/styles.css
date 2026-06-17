@@ -1,0 +1,96 @@
+/* Estilos generales del entorno */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f9;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.contenedor-laboratorio {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.titulo {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.subtitulo {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 50px; /* Más separación con la cuadrícula */
+}
+
+/* Rejilla principal con más separación (gap avanzado) y margen inferior generoso */
+.cuadridad-overflow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 50px; /* Aumentamos la distancia entre tarjetas drásticamente */
+  margin-bottom: 150px; /* Espacio extra abajo para que la tarjeta 'visible' no pise el fondo */
+}
+
+/* Estilo de la tarjeta blanca contenedora */
+.tarjeta {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+  box-sizing: border-box;
+}
+
+.tarjeta h2 {
+  font-size: 18px;
+  color: #2980b9;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.descripcion {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 25px;
+  height: 45px; /* Mantiene alineadas las cajas de abajo */
+  line-height: 1.4;
+}
+
+/* --- EL CONTENEDOR PADRE (¡Limpio, gris sutil y sin líneas rojas!) --- */
+.caja-padre {
+  width: 250px;
+  height: 200px;
+  background-color: #f1f5f9; /* Fondo gris claro neutral */
+  border-radius: 6px; /* Bordes ligeramente suaves */
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+/* --- LA IMAGEN HIJA --- */
+.imagen-grande {
+  width: 400px;
+  height: 300px;
+  display: block;
+}
+
+/* --- CLASES DE COMPORTAMIENTO OVERFLOW --- */
+
+.ov-visible {
+  overflow: visible; /* Se sale limpiamente sin el recuadro rojo molestando */
+}
+
+.ov-hidden {
+  overflow: hidden;
+  border-radius: 6px; /* Aplica el recorte respetando las esquinas curvas */
+}
+
+.ov-scroll {
+  overflow: scroll;
+}
+
+.ov-auto {
+  overflow: auto;
+}

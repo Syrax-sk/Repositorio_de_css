@@ -1,0 +1,70 @@
+/* --- CONFIGURACIÓN BASE --- */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f4f6f8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.contenedor-principal {
+    width: 100%;
+    max-width: 1040px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* --- TITULO DE LA IMAGEN --- */
+.titulo-principal {
+    color: #1a1a1a;
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin: 0 0 15px 10px;
+    font-family: Georgia, serif; /* Fuente serif idéntica a la infografía */
+}
+
+/* --- CONTENEDOR DEL DIAGRAMA --- */
+.panel-diagrama {
+    position: relative;
+    width: 100%;
+    background-color: #0b1f3c;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+/* Gráfico SVG se adapta dinámicamente al tamaño de la pantalla */
+.grafico-vectorial {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- TEXTOS ABSOLUTOS --- */
+.texto-descripcion {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    margin: 0;
+    font-size: 1.4rem;
+    max-width: 450px;
+    line-height: 1.3;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    z-index: 10;
+    pointer-events: none; /* Evita que estorbe la selección */
+}
+
+.texto-escala {
+    position: absolute;
+    bottom: 25px;
+    left: 30px;
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.8;
+    z-index: 10;
+}

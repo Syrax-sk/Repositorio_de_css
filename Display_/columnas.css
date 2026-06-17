@@ -1,0 +1,62 @@
+/* Estilos generales para limpiar el diseño */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+/* 1. CONTENEDOR PRINCIPAL DE COLUMNAS */
+.contenedor-columnas {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+
+    /* Definimos que queremos 3 columnas */
+    column-count: 3;
+
+    /* COLUMN-GAP: El espacio de separación entre las columnas */
+    column-gap: 40px;
+
+    /* PROPIEDADES DE LA LÍNEA DIVISORIA (COLUMN-RULE) */
+    column-rule-width: 3px;
+    column-rule-style: dashed;
+    column-rule-color: #3498db;
+
+    /* SHORTHAND (Atajo): Lo anterior se puede resumir en una sola línea:
+       column-rule: 3px dashed #3498db; */
+}
+
+/* 2. COLUMN-SPAN: Rompe las columnas y ocupa todo el ancho */
+.titulo-destacado {
+    column-span: all; /* Hace que el título ignore las columnas y se extienda horizontalmente */
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #2c3e50;
+    font-size: 2.2rem;
+}
+
+/* 3. COLUMN-FILL: Controla cómo se distribuye el contenido */
+.contenedor-fill {
+    max-width: 900px;
+    margin: 40px auto 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    
+    column-count: 3;
+    column-gap: 20px;
+    column-rule: 1px solid #e0e0e0;
+    
+    /* Forzamos una altura para notar el efecto de column-fill */
+    height: 150px; 
+    
+    /* column-fill: balance; (Por defecto, equilibra la altura de todas las columnas) */
+    column-fill: auto;    /* Llena la columna 1 por completo antes de usar la columna 2 */
+}
