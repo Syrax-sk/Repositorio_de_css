@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flexbox: grow, basis, flow, direction y shrink</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Visualizador de propiedades Flexbox</h1>
+      <p>
+        Cada bloque muestra una propiedad distinta. Cambia el ancho de la
+        ventana para ver mejor como crecen, se encogen o saltan de linea.
+      </p>
+    </header>
+
+    <main class="examples">
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>flex-grow</h2>
+          <p>El elemento B tiene <code>flex-grow: 2</code>, por eso recibe mas espacio.</p>
+        </div>
+        <div class="flex-box">
+          <div class="item grow-1">A<br /><span>grow: 1</span></div>
+          <div class="item grow-2">B<br /><span>grow: 2</span></div>
+          <div class="item grow-1">C<br /><span>grow: 1</span></div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>flex-basis</h2>
+        <p>Define el tamano inicial antes de crecer o encogerse.</p>
+        <div class="flex-box basis-demo">
+          <div class="item basis-small">A<br /><span>8em</span></div>
+          <div class="item basis-medium">B<br /><span>14em</span></div>
+          <div class="item basis-large">C<br /><span>22em</span></div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>flex-flow: row wrap</h2>
+        <p>Van en fila y, si no caben, bajan a la siguiente linea.</p>
+        <div class="flex-box flow-demo">
+          <div class="item">1</div>
+          <div class="item">2</div>
+          <div class="item">3</div>
+          <div class="item">4</div>
+          <div class="item">5</div>
+          <div class="item">6</div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>flex-direction</h2>
+        <p>Cambia la direccion principal: fila o columna.</p>
+        <div class="direction-grid">
+          <div>
+            <h3>row</h3>
+            <div class="flex-box direction-row">
+              <div class="item">1</div>
+              <div class="item">2</div>
+              <div class="item">3</div>
+            </div>
+          </div>
+
+          <div>
+            <h3>column</h3>
+            <div class="flex-box direction-column">
+              <div class="item">1</div>
+              <div class="item">2</div>
+              <div class="item">3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>flex-shrink</h2>
+        <p>A no se encoge, B se encoge normal y C se encoge mas rapido.</p>
+        <div class="flex-box shrink-demo">
+          <div class="item shrink-0">A<br /><span>shrink: 0</span></div>
+          <div class="item shrink-1">B<br /><span>shrink: 1</span></div>
+          <div class="item shrink-3">C<br /><span>shrink: 3</span></div>
+        </div>
+      </section>
+
+      <section class="demo-section highlight">
+        <h2>flex: 2 1 30em</h2>
+        <p>Equivale a grow: 2, shrink: 1 y basis: 30em.</p>
+        <div class="flex-box shorthand-demo">
+          <div class="item shorthand-item">A<br /><span>flex: 2 1 30em</span></div>
+          <div class="item normal-item">B<br /><span>flex: 1 1 12em</span></div>
+          <div class="item normal-item">C<br /><span>flex: 1 1 12em</span></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

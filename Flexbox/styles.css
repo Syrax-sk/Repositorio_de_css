@@ -1,0 +1,167 @@
+body {
+  margin: 0;
+  background: #f6f3ee;
+  color: #202124;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page-header,
+.examples {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.demo-section {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid #d9d5cc;
+  border-radius: 8px;
+  background: white;
+}
+
+.highlight {
+  background: #fffaf0;
+}
+
+.flex-box {
+  display: flex;
+  gap: 10px;
+  min-height: 112px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 2px dashed #b8b2a8;
+  border-radius: 8px;
+  background: #fbfaf7;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 12px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.item:nth-child(1) {
+  background: #2f74c0;
+}
+
+.item:nth-child(2) {
+  background: #138a86;
+}
+
+.item:nth-child(3) {
+  background: #c64f6b;
+}
+
+.item:nth-child(4) {
+  background: #b7791f;
+}
+
+.item:nth-child(5) {
+  background: #4f8f45;
+}
+
+.item:nth-child(6) {
+  background: #6c5ce7;
+}
+
+/* flex-grow */
+.grow-1 {
+  flex-grow: 1;
+}
+
+.grow-2 {
+  flex-grow: 2;
+}
+
+/* flex-basis */
+.basis-demo {
+  flex-wrap: wrap;
+}
+
+.basis-small {
+  flex-basis: 8em;
+}
+
+.basis-medium {
+  flex-basis: 14em;
+}
+
+.basis-large {
+  flex-basis: 22em;
+}
+
+/* flex-flow */
+.flow-demo {
+  flex-flow: row wrap;
+}
+
+.flow-demo .item {
+  flex: 0 0 11em;
+}
+
+/* flex-direction */
+.direction-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.direction-row {
+  flex-direction: row;
+}
+
+.direction-row .item {
+  flex: 1;
+}
+
+.direction-column {
+  flex-direction: column;
+  min-height: 280px;
+}
+
+/* flex-shrink */
+.shrink-demo {
+  overflow: hidden;
+}
+
+.shrink-demo .item {
+  flex-basis: 18em;
+}
+
+.shrink-0 {
+  flex-shrink: 0;
+}
+
+.shrink-1 {
+  flex-shrink: 1;
+}
+
+.shrink-3 {
+  flex-shrink: 3;
+}
+
+/* flex abreviado */
+.shorthand-demo {
+  flex-wrap: wrap;
+}
+
+.shorthand-item {
+  flex: 2 1 30em;
+}
+
+.normal-item {
+  flex: 1 1 12em;
+}
+
+@media (max-width: 720px) {
+  .direction-grid {
+    grid-template-columns: 1fr;
+  }
+}

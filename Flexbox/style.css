@@ -1,0 +1,161 @@
+/* Reseteo básico y tipografía */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* CAMBIO 1: El body debe ocupar todo el ancho, sin márgenes */
+body {
+  font-family: Arial, sans-serif;
+  color: #333;
+  background-color: #f8f8f8;
+  width: 100%; /* Cubre todo el ancho de la pantalla */
+}
+
+/* NUEVA CLASE: Para centrar el contenido legible dentro del ancho completo */
+.content-wrap {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.header-principal {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 0; /* Asegura que se toque con el slider */
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0; /* Padding interno, no márgenes externos */
+}
+
+.logo-container h1 {
+  font-size: 1.4rem;
+  color: #222;
+}
+
+.info-top {
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.nav-principal {
+  background-color: #2b3036;
+}
+
+.nav-principal ul {
+  display: flex;
+  justify-content: flex-end;
+  list-style: none;
+}
+
+.nav-principal a {
+  display: block;
+  color: #fff;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.nav-principal a:hover {
+  background-color: #444;
+}
+
+/* SLIDER */
+#slider {
+  height: 180px;
+  background-color: #e9ecef;
+  border-bottom: 1px dashed #bbb;
+  margin-bottom: 0; /* Asegura que se toque con la sección clases */
+}
+
+/* SECCIÓN CLASES (Ocre - Ancho completo y sin márgenes) */
+.seccion-clases {
+  background-color: #c49a37; /* Color de fondo de ancho completo */
+  padding: 40px 0; /* Espaciado interno superior e inferior */
+  color: #fff;
+  margin-bottom: 0; /* Se toca con la sección contacto */
+}
+
+/* Reorganización con la nueva clase .content-wrap */
+.grid-clases {
+  display: flex;
+  gap: 20px;
+}
+
+.img-container img {
+  width: 220px;
+  border: 4px solid #fff;
+  display: block;
+}
+
+.articulo-clases h2 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+}
+
+.articulo-clases .subtitulo {
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+.articulo-clases p {
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+/* SECCIÓN CONTACTO (Gris Oscuro - Ancho completo y sin márgenes) */
+.seccion-contacto {
+  background-color: #2e353b; /* Color de fondo de ancho completo */
+  padding: 40px 0; /* Espaciado interno superior e inferior */
+  color: #fff;
+  margin-bottom: 0; /* Se toca con el footer */
+}
+
+.contacto-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #555;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.articulo-contacto p, 
+.articulo-pedagogia p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.articulo-pedagogia {
+  border-top: 1px solid #444;
+  padding-top: 15px;
+}
+
+/* FOOTER (Negro - Ancho completo) */
+.footer-principal {
+  background-color: #0d0d0d; /* Color de fondo de ancho completo */
+  color: #fff;
+  padding: 20px 0; /* Espaciado interno */
+}
+
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.creditos p {
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
